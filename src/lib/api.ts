@@ -1,6 +1,8 @@
 import axios, { AxiosError } from "axios";
 
-let cached: { token: string; exp: number } | null = null;
+// token is null when the user is logged out. That result is kept for a minute so
+// public pages do not ask for a token on every request (login/logout reset it).
+let cached: { token: string | null; exp: number } | null = null;
 let pending: Promise<string | null> | null = null;
 
 function readExp(token: string): number {
@@ -17,6 +19,10 @@ export async function getApiToken(): Promise<string | null> {
   if (cached && cached.exp - Date.now() > 60_000) return cached.token;
   pending ??= fetch("/api/auth/token", { credentials: "include" })
     .then(async (res) => {
+      if (res.status === 401) {
+        cached = { token: null, exp: Date.now() + 120_000 };
+        return null;
+      }
       if (!res.ok) return null;
       const { token } = (await res.json()) as { token?: string };
       if (!token) return null;

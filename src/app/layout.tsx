@@ -20,8 +20,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="lifedrop" className={`${instrumentSans.variable} h-full`}>
-      <body className="flex min-h-full flex-col">
+    // suppressHydrationWarning: browser extensions (e.g. Grammarly) add attributes to
+    // <html>/<body> before React loads. This only ignores attributes on these two tags.
+    <html lang="en" data-theme="lifedrop" data-scroll-behavior="smooth" className={`${instrumentSans.variable} h-full`} suppressHydrationWarning>
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>
     </html>

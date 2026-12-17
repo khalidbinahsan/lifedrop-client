@@ -1,26 +1,95 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@plugin "daisyui" {
+  themes: lifedrop --default;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@plugin "daisyui/theme" {
+  name: "lifedrop";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fffcfa;
+  --color-base-200: #f8f1ed;
+  --color-base-300: #ecdfd9;
+  --color-base-content: #24161a;
+  --color-primary: #b3123a;
+  --color-primary-content: #ffffff;
+  --color-secondary: #2a1a20;
+  --color-secondary-content: #fbeff1;
+  --color-accent: #f6d9de;
+  --color-accent-content: #7a0d28;
+  --color-neutral: #2a1a20;
+  --color-neutral-content: #fbeff1;
+  --color-info: #2563a8;
+  --color-info-content: #ffffff;
+  --color-success: #0f7a62;
+  --color-success-content: #ffffff;
+  --color-warning: #b86e00;
+  --color-warning-content: #ffffff;
+  --color-error: #c0262d;
+  --color-error-content: #ffffff;
+  --radius-selector: 2rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #24161a;
+  --color-muted: #6f5d62;
+  --color-blush: #fbeef0;
+  --color-wine: #7a0d28;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-base-content);
+  background: var(--color-base-100);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  /* One heading style for every section */
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+  .section-title {
+    @apply mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1];
+  }
+  .section-lead {
+    @apply mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .card-surface {
+    @apply rounded-box border border-base-300 bg-base-100;
+  }
+  .btn-brand {
+    @apply btn btn-primary rounded-full px-6 font-semibold shadow-none;
+  }
+  .btn-ghost-brand {
+    @apply btn rounded-full px-6 font-semibold text-ink shadow-none !border-ink/15 !bg-white hover:!border-ink;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .field-input {
+    @apply input w-full border-base-300 bg-base-100 focus:border-primary focus:outline-primary/30;
+  }
+  .field-select {
+    @apply select w-full border-base-300 bg-base-100 focus:border-primary focus:outline-primary/30;
+  }
+}
+
+.drop-shape {
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
 }
